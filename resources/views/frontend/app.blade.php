@@ -924,7 +924,7 @@
             @endif
 
             <div class="border-t border-gray-700 mt-12 pt-8 text-center">
-                <p class="text-gray-400">© 2024 Cutish Hair. All rights reserved.</p>
+                <p class="text-gray-400">© {{ date('Y') }} Cutish Hair. All rights reserved.</p>
                 <p class="text-gray-500 text-sm mt-2">Professional Mobile Hairstyling Services • Toronto & GTA</p>
             </div>
         </div>
