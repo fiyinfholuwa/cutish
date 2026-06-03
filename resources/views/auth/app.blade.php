@@ -9,12 +9,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gold: #D1AE6C;
-            --dark: #363435;
-            --pink: #F18F91;
+            --gold: #C4A46B;
+            --dark: #1C1917;
+            --champagne: #E8D5B7;
             --white: #FFFFFF;
-            --light: #F8F7F4;
-            --cream: #FFFCF8;
+            --light: #F5F2EE;
+            --cream: #FAF7F2;
         }
         
         * {
@@ -43,8 +43,8 @@
         .gold-text { color: var(--gold); }
         .dark-bg { background-color: var(--dark); }
         .dark-text { color: var(--dark); }
-        .pink-bg { background-color: var(--pink); }
-        .pink-text { color: var(--pink); }
+        .pink-bg { background-color: var(--dark); }
+        .pink-text { color: var(--champagne); }
         .light-bg { background-color: var(--light); }
         .cream-bg { background-color: var(--cream); }
         
@@ -101,7 +101,7 @@
         }
         
         .logo span:first-child {
-            color: var(--pink);
+            color: var(--gold);
         }
         
         .logo span:last-child {
@@ -215,7 +215,7 @@
         }
         
         .auth-link:hover {
-            color: var(--pink);
+            color: var(--gold);
             text-decoration: underline;
         }
         

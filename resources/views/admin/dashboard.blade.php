@@ -7,111 +7,172 @@
 @section('content')
 <main>
     <!-- Dashboard Section -->
-    <section id="dashboard" class="section-padding light-bg">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-12">
-                <div class="w-24 h-1 gold-bg mx-auto mb-8"></div>
+    <section id="dashboard" class="light-bg">
+        <div class="container mx-auto px-4 sm:px-6">
+
+            <!-- Page header -->
+            <div class="border-b mb-10 pb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" style="border-color: #E8D5B7;">
+                <div>
+                    <span style="font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:#C4A46B; font-weight:600; display:block; margin-bottom:0.5rem;">Admin Portal</span>
+                    <h2 class="text-3xl font-bold" style="letter-spacing:0.02em; color:#1C1917;">Dashboard</h2>
+                </div>
             </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
                 <!-- Sidebar -->
                 @include('frontend.sidebar')
                 <!-- Main Content -->
                 <div class="lg:col-span-3">
 
                     
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <div class="bg-white rounded-xl shadow p-4 sm:p-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-gray-500 text-sm sm:text-base">Total Appointments</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-dark">{{ $stats['total'] }}</h3>
-            </div>
-            <div class="bg-pink bg-opacity-20 p-3 rounded-full">
-                <i class="fas fa-calendar text-white text-xl sm:text-2xl"></i>
-            </div>
-        </div>
+<style>
+    :root { --gold: #C4A46B; --dark: #1C1917; --champagne: #E8D5B7; --light: #F5F2EE; }
+
+    #dashboard { padding-top: 130px; padding-bottom: 4rem; }
+
+    /* Stat cards */
+    .admin-stat {
+        background: white;
+        border: 1px solid var(--champagne);
+        border-top: 2px solid var(--gold);
+        padding: 1.5rem;
+    }
+    .admin-stat-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #9ca3af;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+    }
+    .admin-stat-value {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--dark);
+        line-height: 1;
+        letter-spacing: -0.02em;
+    }
+    .admin-stat-sub {
+        font-size: 0.72rem;
+        color: #9ca3af;
+        margin-top: 0.5rem;
+    }
+
+    /* Table */
+    .admin-table { width: 100%; border-collapse: collapse; }
+    .admin-table th {
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #9ca3af;
+        font-weight: 600;
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--champagne);
+        background: var(--light);
+    }
+    .admin-table td {
+        padding: 1rem;
+        font-size: 0.9rem;
+        color: var(--dark);
+        border-bottom: 1px solid #f3f4f6;
+        vertical-align: middle;
+    }
+    .admin-table tr:hover td { background: #fafaf8; }
+
+    /* Status / location chips */
+    .chip {
+        display: inline-block;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.6rem;
+    }
+    .chip-pending   { background: rgba(196,164,107,0.12); color: #92400e; }
+    .chip-confirmed { background: rgba(28,25,23,0.06);    color: var(--dark); }
+    .chip-completed { background: rgba(34,197,94,0.08);   color: #166534; }
+    .chip-cancelled { background: rgba(239,68,68,0.08);   color: #991b1b; }
+    .chip-home      { background: rgba(196,164,107,0.1);  color: #92400e; }
+    .chip-venue     { background: rgba(28,25,23,0.06);    color: var(--dark); }
+
+    /* Section panel */
+    .admin-panel { background: white; border: 1px solid var(--champagne); }
+    .admin-panel-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--champagne);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .admin-panel-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: var(--dark);
+    }
+</style>
+
+<!-- Stat Cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="admin-stat">
+        <p class="admin-stat-label">Total</p>
+        <p class="admin-stat-value">{{ $stats['total'] }}</p>
+        <p class="admin-stat-sub">Appointments</p>
     </div>
-    
-    <div class="bg-white rounded-xl shadow p-4 sm:p-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-gray-500 text-sm sm:text-base">Pending</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-yellow-600">{{ $stats['pending'] }}</h3>
-            </div>
-            <div class="bg-yellow-100 p-3 rounded-full">
-                <i class="fas fa-clock text-yellow-600 text-xl sm:text-2xl"></i>
-            </div>
-        </div>
+    <div class="admin-stat">
+        <p class="admin-stat-label">Pending</p>
+        <p class="admin-stat-value">{{ $stats['pending'] }}</p>
+        <p class="admin-stat-sub">Awaiting confirmation</p>
     </div>
-    
-    <div class="bg-white rounded-xl shadow p-4 sm:p-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-gray-500 text-sm sm:text-base">Confirmed</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-blue-600">{{ $stats['confirmed'] }}</h3>
-            </div>
-            <div class="bg-blue-100 p-3 rounded-full">
-                <i class="fas fa-check-circle text-blue-600 text-xl sm:text-2xl"></i>
-            </div>
-        </div>
+    <div class="admin-stat">
+        <p class="admin-stat-label">Confirmed</p>
+        <p class="admin-stat-value">{{ $stats['confirmed'] }}</p>
+        <p class="admin-stat-sub">Scheduled</p>
     </div>
-    
-    <div class="bg-white rounded-xl shadow p-4 sm:p-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-gray-500 text-sm sm:text-base">Completed</p>
-                <h3 class="text-2xl sm:text-3xl font-bold text-green-600">{{ $stats['completed'] }}</h3>
-            </div>
-            <div class="bg-green-100 p-3 rounded-full">
-                <i class="fas fa-check-double text-green-600 text-xl sm:text-2xl"></i>
-            </div>
-        </div>
+    <div class="admin-stat">
+        <p class="admin-stat-label">Completed</p>
+        <p class="admin-stat-value">{{ $stats['completed'] }}</p>
+        <p class="admin-stat-sub">Delivered</p>
     </div>
 </div>
 
 <!-- Recent Bookings -->
-<div class="bg-white rounded-xl shadow overflow-hidden">
-    <div class="px-4 py-3 sm:px-6 border-b">
-        <h2 class="text-lg sm:text-xl font-semibold text-dark">Recent Bookings</h2>
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <span class="admin-panel-title">Recent Bookings</span>
+        <a href="{{ route('admin.appointments.index') }}" style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#C4A46B; font-weight:600;">View All &rarr;</a>
     </div>
     <div class="overflow-x-auto">
-        <table class="w-full min-w-[600px] sm:min-w-full table-auto">
-            <thead class="bg-light">
+        <table class="admin-table">
+            <thead>
                 <tr>
-                    <th class="p-3 text-left text-sm sm:text-base">ID</th>
-                    <th class="p-3 text-left text-sm sm:text-base">Service</th>
-                    <th class="p-3 text-left text-sm sm:text-base">Date & Time</th>
-                    <th class="p-3 text-left text-sm sm:text-base">Location</th>
-                    <th class="p-3 text-left text-sm sm:text-base">Status</th>
-                    <th class="p-3 text-left text-sm sm:text-base">Price</th>
+                    <th>ID</th>
+                    <th>Service</th>
+                    <th>Date & Time</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Price</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($recentBookings as $booking)
-                <tr class="border-b hover:bg-cream">
-                    <td class="p-2 sm:p-4 text-sm sm:text-base">#{{ $booking->id }}</td>
-                    <td class="p-2 sm:p-4 text-sm sm:text-base">{{ $booking->service->name ?? 'N/A' }}</td>
-                    <td class="p-2 sm:p-4 text-sm sm:text-base">
-                        {{ $booking->appointment_date }}<br>
-                        <span class="text-gray-500 text-xs sm:text-sm">{{ $booking->appointment_time }}</span>
+                <tr>
+                    <td class="text-gray-400 text-xs">#{{ $booking->id }}</td>
+                    <td class="font-medium">{{ $booking->service->name ?? 'N/A' }}</td>
+                    <td>
+                        <span>{{ $booking->appointment_date }}</span><br>
+                        <span class="text-gray-400 text-xs">{{ $booking->appointment_time }}</span>
                     </td>
-                    <td class="p-2 sm:p-4 text-sm sm:text-base">
-                        <span class="px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm 
-                            {{ $booking->location_type == 'home' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800' }}">
+                    <td>
+                        <span class="chip {{ $booking->location_type == 'home' ? 'chip-home' : 'chip-venue' }}">
                             {{ ucfirst($booking->location_type) }}
                         </span>
                     </td>
-                    <td class="p-2 sm:p-4 text-sm sm:text-base">
-                        <span class="px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm
-                            @if($booking->status == 'pending') bg-yellow-100 text-yellow-800
-                            @elseif($booking->status == 'confirmed') bg-blue-100 text-blue-800
-                            @elseif($booking->status == 'completed') bg-green-100 text-green-800
-                            @else bg-gray-100 text-gray-800 @endif">
-                            {{ ucfirst($booking->status) }}
-                        </span>
+                    <td>
+                        <span class="chip chip-{{ $booking->status }}">{{ ucfirst($booking->status) }}</span>
                     </td>
-                    <td class="p-2 sm:p-4 text-sm sm:text-base font-semibold text-gold">${{ $booking->price }}</td>
+                    <td class="font-bold" style="color:#C4A46B;">${{ $booking->price }}</td>
                 </tr>
                 @endforeach
             </tbody>

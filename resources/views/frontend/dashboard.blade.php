@@ -3,91 +3,86 @@
 @section('content')
 <main>
     <!-- Dashboard Section -->
-    <section id="dashboard" class="section-padding light-bg">
+    <section id="dashboard" class="light-bg">
         <div class="container mx-auto px-4 sm:px-6">
-            <div class="text-center mb-12">
-                <div class="w-24 h-1 gold-bg mx-auto mb-8"></div>
+
+            <!-- Page header -->
+            <div class="border-b border-champagne mb-10 pb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" style="border-color: #E8D5B7;">
+                <div>
+                    <span class="section-label" style="font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:#C4A46B; font-weight:600; display:block; margin-bottom:0.5rem;">My Account</span>
+                    <h2 class="text-3xl font-bold" style="letter-spacing:0.02em; color:#1C1917;">Welcome back, {{ Auth::user()->first_name }}</h2>
+                </div>
+                <button type="button" onclick="openBookingModal()" class="btn-primary flex-shrink-0">
+                    <i class="fas fa-plus mr-2 text-xs"></i> Book Appointment
+                </button>
             </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
                 <!-- Sidebar -->
                 @include('frontend.sidebar')
-                
+
                 <!-- Main Content -->
                 <div class="lg:col-span-3">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                        <h3 class="text-2xl font-bold"></h3>
-                        <button type="button" onclick="openBookingModal()" class="btn-primary w-full sm:w-auto">
-                            <i class="fas fa-plus mr-2"></i> Book Appointment
-                        </button>
-                    </div>
                     
                     <!-- Appointments Tab -->
                     <div id="appointments-tab" class="dashboard-content">
                         <div class="dashboard-card">
-                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                                <h3 class="text-2xl font-bold">My Appointments</h3>
-                                <div class="text-sm text-gray-600">
-                                    <span id="appointment-count">{{ $appointments->count() }}</span> appointment(s)
-                                </div>
+
+                            <!-- Card header -->
+                            <div class="flex items-center justify-between pb-5 mb-2" style="border-bottom: 1px solid #E8D5B7;">
+                                <h3 class="font-bold text-lg" style="letter-spacing:0.02em; color:#1C1917;">My Appointments</h3>
+                                <span class="text-xs text-gray-400" style="letter-spacing:0.08em; text-transform:uppercase;">
+                                    {{ $appointments->count() }} total
+                                </span>
                             </div>
-                            
+
                             <div id="appointments-list">
                                 @if($appointments->count() > 0)
-                                    <div class="space-y-4">
-                                        @foreach($appointments as $appointment)
-                                        <div class="booking-card">
-                                            <div class="flex flex-col md:flex-row md:items-center justify-between">
-                                                <div class="mb-4 md:mb-0">
-                                                    <h4 class="text-xl font-bold mb-2">{{ $appointment->service->name ?? 'Service' }}</h4>
-                                                    <div class="flex flex-wrap gap-4 text-gray-600">
-                                                        <div class="flex items-center">
-                                                            <i class="fas fa-calendar-alt mr-2"></i>
-                                                            <span>{{ \Carbon\Carbon::parse($appointment->appointment_date)->format('M d, Y') }}</span>
-                                                        </div>
-                                                        <div class="flex items-center">
-                                                            <i class="fas fa-clock mr-2"></i>
-                                                            <span>{{ $appointment->appointment_time }}</span>
-                                                        </div>
-                                                        <div class="flex items-center">
-                                                            <i class="fas fa-map-marker-alt mr-2"></i>
-                                                            <span>{{ $appointment->location_type == 'home' ? 'At Home' : 'Event Venue' }}</span>
-                                                        </div>
-                                                    </div>
-                                                    @if($appointment->special_requests)
-                                                        <p class="mt-3 text-gray-600">
-                                                            <span class="font-medium">Notes:</span> {{ $appointment->special_requests }}
-                                                        </p>
-                                                    @endif
-                                                </div>
-                                                <div class="flex flex-col items-start md:items-end mt-4 md:mt-0">
-                                                    <span class="text-2xl font-bold gold-text mb-2">
-                                                        ${{ number_format($appointment->price, 2) }}
-                                                    </span>
-                                                    <span class="booking-status status-{{ strtolower($appointment->status) }} mb-3">
+                                    @foreach($appointments as $appointment)
+                                    <div class="booking-card">
+                                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+                                            <div class="flex-1">
+                                                <div class="flex items-center gap-3 mb-2">
+                                                    <h4 class="font-bold" style="font-size:1rem; letter-spacing:0.01em; color:#1C1917;">
+                                                        {{ $appointment->service->name ?? 'Service' }}
+                                                    </h4>
+                                                    <span class="booking-status status-{{ strtolower($appointment->status) }}">
                                                         {{ ucfirst($appointment->status) }}
                                                     </span>
-                                                    <div class="flex space-x-3">
-                                                        @if($appointment->status !== 'cancelled')
-                                                                {{-- ` --}}
-                                                            {{-- <button type="button" onclick="cancelAppointment({{ $appointment->id }})" 
-                                                                    class="text-sm bg-red-50 hover:bg-red-100 text-red-600 py-2 px-4 rounded transition-colors">
-                                                                Cancel
-                                                            </button> --}}
-                                                        @endif
-                                                    </div>
                                                 </div>
+                                                <div class="flex flex-wrap gap-5 text-sm text-gray-500">
+                                                    <span>
+                                                        <i class="fas fa-calendar-alt mr-1.5" style="color:#C4A46B; font-size:0.7rem;"></i>
+                                                        {{ \Carbon\Carbon::parse($appointment->appointment_date)->format('M d, Y') }}
+                                                    </span>
+                                                    <span>
+                                                        <i class="fas fa-clock mr-1.5" style="color:#C4A46B; font-size:0.7rem;"></i>
+                                                        {{ $appointment->appointment_time }}
+                                                    </span>
+                                                    <span>
+                                                        <i class="fas fa-map-marker-alt mr-1.5" style="color:#C4A46B; font-size:0.7rem;"></i>
+                                                        {{ $appointment->location_type == 'home' ? 'At Home' : 'Event Venue' }}
+                                                    </span>
+                                                </div>
+                                                @if($appointment->special_requests)
+                                                    <p class="mt-2 text-sm text-gray-400 italic">{{ $appointment->special_requests }}</p>
+                                                @endif
+                                            </div>
+
+                                            <div class="flex-shrink-0 text-right">
+                                                <p class="text-xl font-bold" style="color:#C4A46B; letter-spacing:0.02em;">
+                                                    ${{ number_format($appointment->price, 2) }}
+                                                </p>
                                             </div>
                                         </div>
-                                        @endforeach
                                     </div>
+                                    @endforeach
                                 @else
-                                    <div class="text-center py-12">
-                                        <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-6">
-                                            <i class="fas fa-calendar-plus text-3xl text-gray-400"></i>
-                                        </div>
-                                        <h4 class="text-xl font-bold mb-2">No Appointments Yet</h4>
-                                        <p class="text-gray-600 mb-6">You haven't booked any appointments yet.</p>
+                                    <div class="py-16 text-center">
+                                        <p style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:#C4A46B; margin-bottom:1rem;">No bookings yet</p>
+                                        <h4 class="text-xl font-bold mb-3" style="color:#1C1917;">Your Schedule Is Clear</h4>
+                                        <p class="text-gray-400 text-sm mb-8">Book your first appointment and experience Cutish Hair at home.</p>
                                         <button type="button" onclick="openBookingModal()" class="btn-primary">
                                             Book Your First Appointment
                                         </button>
@@ -102,13 +97,14 @@
     </section>
 
     <!-- Booking Modal -->
-    <div id="booking-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden z-50 overflow-y-auto" aria-hidden="true">
-        <div class="modal-content relative bg-white rounded-2xl max-w-2xl mx-auto my-8 sm:my-12 p-6 sm:p-8">
-            <button type="button" onclick="closeBookingModal()" class="close-modal absolute top-4 right-4 text-2xl" aria-label="Close modal">
+    <div id="booking-modal" class="modal" aria-hidden="true">
+        <div class="modal-content relative bg-white max-w-2xl mx-auto my-8 sm:my-16 p-8 sm:p-10">
+            <button type="button" onclick="closeBookingModal()" class="close-modal" aria-label="Close modal">
                 &times;
             </button>
-            
-            <h3 class="text-2xl font-bold mb-6">Book New Appointment</h3>
+
+            <span style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:#C4A46B; display:block; margin-bottom:0.75rem;">New Appointment</span>
+            <h3 class="text-2xl font-bold mb-8" style="color:#1C1917; letter-spacing:0.02em;">Book a Service</h3>
             
             <form id="booking-form" action="{{ route('bookings.store') }}" method="POST">
                 @csrf
@@ -180,28 +176,28 @@
                               rows="4"></textarea>
                 </div>
                 
-                <div class="bg-gray-50 p-6 rounded-xl mb-6">
-                    <h4 class="font-bold text-lg mb-4">Booking Summary</h4>
-                    <div id="booking-summary" class="space-y-3">
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Service:</span>
-                            <span id="summary-service" class="font-medium">-</span>
+                <div style="border: 1px solid #E8D5B7; padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <p style="font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:#C4A46B; margin-bottom:1rem; font-weight:600;">Booking Summary</p>
+                    <div id="booking-summary" class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Service</span>
+                            <span id="summary-service" class="font-medium text-gray-700">—</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Date:</span>
-                            <span id="summary-date" class="font-medium">-</span>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Date</span>
+                            <span id="summary-date" class="font-medium text-gray-700">—</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Time:</span>
-                            <span id="summary-time" class="font-medium">-</span>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Time</span>
+                            <span id="summary-time" class="font-medium text-gray-700">—</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-600">Duration:</span>
-                            <span id="summary-duration" class="font-medium">-</span>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Duration</span>
+                            <span id="summary-duration" class="font-medium text-gray-700">—</span>
                         </div>
-                        <div class="flex justify-between pt-3 border-t">
-                            <span class="text-gray-600">Total Price:</span>
-                            <span id="summary-price" class="font-bold gold-text text-xl">$0.00</span>
+                        <div class="flex justify-between pt-3" style="border-top: 1px solid #E8D5B7;">
+                            <span class="font-semibold text-sm" style="color:#1C1917;">Total</span>
+                            <span id="summary-price" class="font-bold text-lg" style="color:#C4A46B;">$0.00</span>
                         </div>
                     </div>
                 </div>
@@ -214,198 +210,155 @@
     </div>
 
     <!-- Success Modal -->
-    <div id="success-modal" class="modal fixed inset-0 bg-black bg-opacity-50 hidden z-50 overflow-y-auto" aria-hidden="true">
-        <div class="modal-content relative bg-white rounded-2xl max-w-md mx-auto my-8 sm:my-12 p-6 sm:p-8 text-center">
-            <div class="w-16 h-16 rounded-full gold-bg flex items-center justify-center mx-auto mb-6">
-                <i class="fas fa-check text-white text-2xl"></i>
+    <div id="success-modal" class="modal" aria-hidden="true">
+        <div class="modal-content relative bg-white max-w-md mx-auto my-16 p-10 text-center">
+            <div style="width:48px; height:48px; border:1px solid #C4A46B; display:flex; align-items:center; justify:center; margin:0 auto 1.5rem;">
+                <i class="fas fa-check" style="color:#C4A46B;"></i>
             </div>
-            <h3 class="text-2xl font-bold mb-4">Appointment Booked!</h3>
-            <p id="success-message" class="mb-6 text-gray-600">Your appointment has been successfully scheduled.</p>
-            <button type="button" onclick="closeSuccessModal()" class="btn-primary w-full sm:w-auto">Close</button>
+            <span style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:#C4A46B; display:block; margin-bottom:0.75rem;">Confirmed</span>
+            <h3 class="text-2xl font-bold mb-3" style="color:#1C1917;">Appointment Booked</h3>
+            <p id="success-message" class="mb-8 text-gray-400 text-sm">Your appointment has been successfully scheduled.</p>
+            <button type="button" onclick="closeSuccessModal()" class="btn-primary">Close</button>
         </div>
     </div>
 </main>
 
 <style>
-    /* Your existing CSS styles here */
-    .gold-bg { background-color: #D1AE6C; }
-    .gold-text { color: #D1AE6C; }
-    .dark-text { color: #363435; }
-    .light-bg { background-color: #F8F7F4; }
-    
-    .section-padding { padding: 3rem 1rem; }
-    @media (min-width: 768px) { 
-        .section-padding { padding: 5rem 1.5rem; } 
-    }
-    
+    :root { --gold: #C4A46B; --dark: #1C1917; --champagne: #E8D5B7; --light: #F5F2EE; }
+
+    .gold-bg { background-color: var(--gold); }
+    .gold-text { color: var(--gold); }
+    .dark-text { color: var(--dark); }
+    .light-bg { background-color: var(--light); }
+
+    #dashboard { padding-top: 130px; padding-bottom: 4rem; }
+
     .btn-primary {
-        background: linear-gradient(135deg, #D1AE6C 0%, #E0C080 100%);
-        color: #363435;
+        background: var(--gold);
+        color: var(--dark);
         font-weight: 600;
-        padding: 0.875rem 2rem;
-        border-radius: 50px;
+        padding: 0.85rem 2rem;
+        border-radius: 2px;
         border: none;
-        box-shadow: 0 10px 25px rgba(209, 174, 108, 0.3);
-        transition: all 0.3s ease;
-        cursor: pointer;
-        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        transition: background 0.2s ease, transform 0.2s ease;
+        cursor: pointer;
     }
-    
-    @media (min-width: 640px) {
-        .btn-primary {
-            padding: 1rem 2.5rem;
-        }
-    }
-    
-    .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 15px 35px rgba(209, 174, 108, 0.4);
-    }
-    
-    .btn-primary:disabled {
-        opacity: 0.7;
-        cursor: not-allowed;
-        transform: none;
-    }
-    
+    .btn-primary:hover { background: #B8965E; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Dashboard layout */
     .dashboard-card {
         background: white;
-        border-radius: 16px;
-        padding: 1.5rem;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-        border: 1px solid rgba(209, 174, 108, 0.1);
+        border: 1px solid var(--champagne);
+        padding: 2rem;
     }
-    
-    @media (min-width: 768px) {
-        .dashboard-card {
-            padding: 2rem;
-        }
-    }
-    
+
+    /* Individual appointment row */
     .booking-card {
-        background: white;
-        border-radius: 12px;
-        padding: 1.25rem;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        border: 1px solid rgba(209, 174, 108, 0.1);
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--champagne);
+        background: transparent;
     }
-    
-    @media (min-width: 768px) {
-        .booking-card {
-            padding: 1.5rem;
-        }
-    }
-    
+    .booking-card:last-child { border-bottom: 1px solid var(--champagne); }
+
+    /* Status pills → refined tags */
     .booking-status {
-        padding: 0.5rem 1.25rem;
-        border-radius: 50px;
-        font-size: 0.875rem;
+        font-size: 0.65rem;
         font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
         display: inline-block;
     }
-    
-    .status-confirmed { background-color: rgba(34, 197, 94, 0.1); color: rgb(21, 128, 61); }
-    .status-pending { background-color: rgba(251, 191, 36, 0.1); color: rgb(180, 83, 9); }
-    .status-cancelled { background-color: rgba(239, 68, 68, 0.1); color: rgb(185, 28, 28); }
-    
-    .modal { 
-        display: none; /* Changed from hidden to none */
-        align-items: flex-start; 
-        justify-content: center; 
+    .status-confirmed { background: rgba(34,197,94,0.08); color: #166534; }
+    .status-pending   { background: rgba(196,164,107,0.12); color: #92400e; }
+    .status-cancelled { background: rgba(239,68,68,0.08); color: #991b1b; }
+    .status-completed { background: rgba(28,25,23,0.06); color: var(--dark); }
+
+    /* Modal */
+    .modal {
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
         padding: 1rem;
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        inset: 0;
         z-index: 50;
+        background: rgba(28,25,23,0.6);
+        backdrop-filter: blur(4px);
+        overflow-y: auto;
     }
-    
-    .modal.active {
-        display: flex; /* Show modal when active class is added */
-    }
-    
-    .modal-content { 
-        animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    .modal.active { display: flex; }
+    .modal-content {
         width: 100%;
+        animation: slideUp 0.3s ease;
     }
-    
-    @keyframes slideUp { 
-        from { transform: translateY(50px) scale(0.9); opacity: 0; } 
-        to { transform: translateY(0) scale(1); opacity: 1; } 
+    @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to   { transform: translateY(0);    opacity: 1; }
     }
-    
+
     .close-modal {
         position: absolute;
-        top: 1rem;
-        right: 1rem;
-        font-size: 1.5rem;
+        top: 1.25rem;
+        right: 1.25rem;
+        font-size: 1.25rem;
         cursor: pointer;
-        color: #363435;
-        width: 36px;
-        height: 36px;
+        color: var(--dark);
+        width: 32px;
+        height: 32px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.05);
+        background: transparent;
         border: none;
-        padding: 0;
+        transition: color 0.2s ease;
     }
-    
-    .close-modal:hover { background: rgba(0, 0, 0, 0.1); }
-    
-    .form-group { margin-bottom: 1.5rem; }
-    .form-label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
-    
-    .form-input {
+    .close-modal:hover { color: var(--gold); }
+
+    /* Forms */
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #6b7280;
+    }
+    .form-input, .text-area, .select-input {
         width: 100%;
-        padding: 0.875rem;
+        padding: 0.875rem 1rem;
         border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        font-size: 1rem;
-        transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    
-    .form-input:focus {
-        outline: none;
-        border-color: #D1AE6C;
-        box-shadow: 0 0 0 3px rgba(209, 174, 108, 0.1);
-    }
-    
-    .text-area {
-        width: 100%;
-        padding: 0.875rem;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        font-size: 1rem;
+        border-radius: 0;
+        font-size: 0.95rem;
         font-family: inherit;
-        resize: vertical;
-        min-height: 120px;
-        transition: border-color 0.3s, box-shadow 0.3s;
+        background: white;
+        transition: border-color 0.2s ease;
     }
-    
-    .text-area:focus {
+    .form-input:focus, .text-area:focus, .select-input:focus {
         outline: none;
-        border-color: #D1AE6C;
-        box-shadow: 0 0 0 3px rgba(209, 174, 108, 0.1);
+        border-color: var(--gold);
+        box-shadow: none;
     }
-    
+    .text-area { resize: vertical; min-height: 110px; }
+
     .radio-option {
         display: flex;
         align-items: center;
         cursor: pointer;
-        padding: 0.5rem 0;
+        padding: 0.4rem 0;
+        gap: 0.5rem;
+        font-size: 0.9rem;
     }
-    
-    .radio-option input { 
-        margin-right: 0.5rem; 
-        width: 18px;
-        height: 18px;
-    }
+    .radio-option input { width: 16px; height: 16px; accent-color: var(--gold); }
 </style>
 
 <script>

@@ -10,8 +10,8 @@
             <div class="container mx-auto px-6 py-20">
                 <div class="flex flex-col lg:flex-row items-center justify-between">
                     <div style="margin-top:50px;" class="lg:w-1/2 mb-16 lg:mb-0">
-                        <div class="hero-badge">
-                            <span class="text-white text-sm font-medium">✨ Premium Mobile Hairstyling</span>
+                        <div class="hero-eyebrow">
+                            <span class="hero-eyebrow-text">Premium Mobile Hairstyling</span>
                         </div>
                         
                         <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
@@ -99,25 +99,6 @@
     }
 }
 </style>
-                            <div class="floating-badge floating-badge-1">
-                                <div class="w-12 h-12 rounded-full gold-bg flex items-center justify-center mr-4">
-                                    <i class="fas fa-star text-white"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold">4.9/5</h4>
-                                    <p class="text-gray-600 text-sm">Client Rating</p>
-                                </div>
-                            </div>
-                            
-                            <div class="floating-badge floating-badge-2">
-                                <div class="w-12 h-12 rounded-full pink-bg flex items-center justify-center mr-4">
-                                    <i class="fas fa-users text-white"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold">500+</h4>
-                                    <p class="text-gray-600 text-sm">Happy Clients</p>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -129,6 +110,7 @@
         <section  class="section-padding light-bg">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
+                    <span class="section-label">The Experience</span>
                     <h2 class="text-4xl md:text-5xl font-bold mb-6 dark-text">
                         Why Choose <span class="gradient-text">Cutish Hair</span>
                     </h2>
@@ -178,6 +160,7 @@
 <section id="services" class="section-padding  cream-bg">
     <div class="container mx-auto px-6">
         <div class="text-center mb-16">
+            <span class="section-label">What We Offer</span>
             <h2 class="text-4xl md:text-5xl font-bold mb-6 dark-text">
                 Our <span class="gradient-text">Premium Services</span>
             </h2>
@@ -300,22 +283,14 @@
             serviceCard.className = 'service-card fade-in';
             serviceCard.innerHTML = `
                 <div class="p-8 h-full flex flex-col">
-                    <div class="flex justify-between items-start mb-6">
-                        <div class="w-16 h-16 rounded-full gold-bg flex items-center justify-center">
-                            <i class="${service.icon} text-white text-2xl"></i>
-                        </div>
-                        ${service.popular ? `
-                            <div class="bg-gradient-to-r from-gold-500 to-pink-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                                Popular
-                            </div>
-                        ` : ''}
+                    <div class="mb-6">
+                        <i class="${service.icon} text-xl" style="color: var(--gold);"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4 dark-text">${service.name}</h3>
-                    <p class="text-gray-600 mb-6 flex-grow">${service.description}</p>
-                    <div class="flex justify-between items-center pt-6 border-t border-gray-100">
-                       
+                    <h3 class="text-xl font-bold mb-4 dark-text" style="letter-spacing: 0.03em;">${service.name}</h3>
+                    <p class="text-gray-500 mb-6 flex-grow text-sm leading-relaxed">${service.description}</p>
+                    <div class="pt-6 border-t" style="border-color: var(--champagne);">
+                        <a href="/dashboard" style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--gold); font-weight:600;">Book Now &rarr;</a>
                     </div>
-                    
                 </div>
             `;
             servicesContainer.appendChild(serviceCard);
@@ -368,11 +343,11 @@
                     </div>
                 </div>
                 
-                <div class="mt-16 text-center">
-                    <div class="bg-gradient-to-r from-gold-50 to-pink-50 p-8 rounded-2xl max-w-3xl mx-auto">
+                <div class="mt-20 text-center">
+                    <div style="border-top: 1px solid var(--champagne); border-bottom: 1px solid var(--champagne);" class="py-12 max-w-2xl mx-auto">
                         <h3 class="text-2xl font-bold mb-4">Ready to Transform Your Hair?</h3>
-                        <p class="text-gray-600 mb-6">Book your appointment today and experience the Cutish Hair difference.</p>
-                        <a href="{{ route('dashboard') }}" class="btn-primary px-12">Start Booking</a>
+                        <p class="text-gray-500 mb-8 font-light">Book your appointment today and experience the Cutish Hair difference.</p>
+                        <a href="{{ route('dashboard') }}" class="btn-primary">Start Booking</a>
                     </div>
                 </div>
             </div>
@@ -385,26 +360,15 @@
                 <div class="flex flex-col lg:flex-row items-center gap-16">
                     <div class="lg:w-1/2">
                         <div class="relative">
-                            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-                                 alt="Professional hairstylist at work" 
-                                 class="rounded-2xl shadow-2xl w-full">
-                            <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden lg:block w-64">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 rounded-full gold-bg flex items-center justify-center mr-4">
-                                        <i class="fas fa-heart text-white"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-bold gold-text">98%</h4>
-                                        <p class="text-gray-600">Client Satisfaction</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                 alt="Professional hairstylist at work"
+                                 class="w-full" style="border-radius:2px;">
                         </div>
                     </div>
                     
                     <div class="lg:w-1/2">
                         <div class="mb-6">
-                            <span class="text-gold-600 font-semibold">ABOUT US</span>
+                            <span class="section-label">About Us</span>
                             <h2 class="text-4xl md:text-5xl font-bold mb-6 dark-text">
                                 Redefining <span class="gradient-text">Hair Luxury</span>
                             </h2>
@@ -479,11 +443,11 @@
                     </div>
                 </div>
                 
-                <div class="mt-16 text-center">
-                    <div class="bg-gradient-to-r from-gold-50 to-pink-50 p-8 rounded-2xl max-w-3xl mx-auto">
+                <div class="mt-20 text-center">
+                    <div style="border-top: 1px solid var(--champagne); border-bottom: 1px solid var(--champagne);" class="py-12 max-w-2xl mx-auto">
                         <h3 class="text-2xl font-bold mb-4">Ready to Transform Your Hair?</h3>
-                        <p class="text-gray-600 mb-6">Book your appointment today and experience the Cutish Hair difference.</p>
-                        <a href="{{ route('dashboard') }}" class="btn-primary px-12">Start Booking</a>
+                        <p class="text-gray-500 mb-8 font-light">Book your appointment today and experience the Cutish Hair difference.</p>
+                        <a href="{{ route('dashboard') }}" class="btn-primary">Start Booking</a>
                     </div>
                 </div>
             </div>
@@ -493,6 +457,7 @@
 <section id="testimonials" class="section-padding light-bg">
     <div class="container mx-auto px-6">
         <div class="text-center mb-16">
+            <span class="section-label">Testimonials</span>
             <h2 class="text-4xl md:text-5xl font-bold mb-6 dark-text">
                 What Our <span class="gradient-text">Clients Say</span>
             </h2>

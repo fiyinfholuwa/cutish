@@ -2,15 +2,17 @@
 
 <div class="lg:col-span-1">
     <!-- Desktop Sidebar -->
-    <div class="dashboard-card dashboard-sidebar hidden lg:block">
-        <div class="flex items-center mb-8 pb-6 border-b border-gray-100">
-            <div class="w-14 h-14 rounded-full gold-bg flex items-center justify-center mr-4">
-                <i class="fas fa-user text-white text-xl"></i>
+    <div class="dashboard-sidebar hidden lg:block" style="background:white; border:1px solid #E8D5B7; padding:2rem;">
+        <div class="mb-8 pb-6" style="border-bottom:1px solid #E8D5B7;">
+            <div style="width:44px; height:44px; background:#1C1917; display:flex; align-items:center; justify-content:center; margin-bottom:1rem;">
+                <span style="color:#C4A46B; font-size:1rem; font-weight:700; letter-spacing:0.05em;">
+                    {{ strtoupper(substr(Auth::user()->first_name, 0, 1)) }}{{ strtoupper(substr(Auth::user()->last_name ?? '', 0, 1)) }}
+                </span>
             </div>
-            <div>
-                <h4 id="user-name" class="font-bold text-lg">{{ Auth::user()->first_name }}</h4>
-                <p class="text-sm text-gray-600">logged in</p>
-            </div>
+            <h4 class="font-bold" style="font-size:1rem; letter-spacing:0.01em; color:#1C1917;">{{ Auth::user()->first_name }} {{ Auth::user()->last_name ?? '' }}</h4>
+            <p style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:#9ca3af; margin-top:0.2rem;">
+                {{ Auth::user()->user_type === 'admin' ? 'Administrator' : 'Member' }}
+            </p>
         </div>
         
         @if (Auth::user()->user_type ==='admin')
@@ -72,15 +74,17 @@ Manage Users
     <!-- Mobile Navigation -->
     <div class="lg:hidden mb-6">
         <!-- User Info (Mobile) -->
-        <div class="dashboard-card mb-4 p-4">
-            <div class="flex items-center">
-                <div class="w-12 h-12 rounded-full gold-bg flex items-center justify-center mr-3">
-                    <i class="fas fa-user text-white"></i>
-                </div>
-                <div>
-                    <h4 class="font-bold">{{ Auth::user()->first_name }}</h4>
-                    <p class="text-xs text-gray-600">logged in</p>
-                </div>
+        <div class="mb-4 p-4 flex items-center gap-3" style="background:white; border:1px solid #E8D5B7;">
+            <div style="width:36px; height:36px; background:#1C1917; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <span style="color:#C4A46B; font-size:0.8rem; font-weight:700;">
+                    {{ strtoupper(substr(Auth::user()->first_name, 0, 1)) }}{{ strtoupper(substr(Auth::user()->last_name ?? '', 0, 1)) }}
+                </span>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm" style="color:#1C1917;">{{ Auth::user()->first_name }}</h4>
+                <p style="font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:#9ca3af;">
+                    {{ Auth::user()->user_type === 'admin' ? 'Administrator' : 'Member' }}
+                </p>
             </div>
         </div>
 
@@ -177,91 +181,68 @@ Manage Users
 </div>
 
 <style>
-/* Hide scrollbar for mobile navigation */
-.hide-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-.hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
+    :root { --gold: #C4A46B; --dark: #1C1917; --champagne: #E8D5B7; --light: #F5F2EE; }
 
-/* Mobile navigation tabs */
-.mobile-nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.25rem;
-    background: white;
-    border-radius: 0.75rem;
-    border: 2px solid #f3f4f6;
-    transition: all 0.3s ease;
-    min-width: 100px;
-    text-decoration: none;
-    color: #6b7280;
-}
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-.mobile-nav-tab:hover {
-    border-color: #d1d5db;
-    background: #f9fafb;
-}
+    /* Desktop sidebar tabs */
+    .dashboard-tab {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 0.875rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6b7280;
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        margin-bottom: 0.125rem;
+    }
+    .dashboard-tab:hover {
+        color: var(--dark);
+        background: var(--light);
+    }
+    .dashboard-tab.active {
+        color: var(--gold);
+        border-left-color: var(--gold);
+        background: rgba(196,164,107,0.06);
+        font-weight: 600;
+    }
+    .dashboard-tab i { width: 14px; font-size: 0.7rem; }
+    .dashboard-tab.text-red-600 { color: #dc2626; }
+    .dashboard-tab.text-red-600:hover { background: #fef2f2; color: #991b1b; }
 
-.mobile-nav-tab.active {
-    background: linear-gradient(135deg, #C5A572 0%, #9B7E57 100%);
-    border-color: #C5A572;
-    color: white;
-    box-shadow: 0 4px 6px -1px rgba(197, 165, 114, 0.3);
-}
+    /* Mobile nav tabs */
+    .mobile-nav-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+        background: white;
+        border: 1px solid var(--champagne);
+        min-width: 80px;
+        text-decoration: none;
+        color: #9ca3af;
+        transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        gap: 0.25rem;
+    }
+    .mobile-nav-tab:hover { border-color: var(--gold); color: var(--dark); }
+    .mobile-nav-tab.active {
+        background: var(--dark);
+        border-color: var(--dark);
+        color: var(--gold);
+    }
+    .mobile-nav-tab.mobile-nav-logout { color: #dc2626; border-color: #fee2e2; }
+    .mobile-nav-tab.mobile-nav-logout:hover { background: #fef2f2; }
+    .mobile-nav-tab i { font-size: 1rem; }
 
-.mobile-nav-tab.mobile-nav-logout {
-    color: #dc2626;
-    border-color: #fee2e2;
-}
-
-.mobile-nav-tab.mobile-nav-logout:hover {
-    background: #fef2f2;
-    border-color: #fecaca;
-}
-
-.mobile-nav-tab i {
-    display: block;
-}
-
-/* Gold background class (if not already defined) */
-.gold-bg {
-    background: linear-gradient(135deg, #C5A572 0%, #9B7E57 100%);
-}
-
-/* Dashboard card (if not already defined) */
-.dashboard-card {
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-}
-
-.dashboard-sidebar {
-    padding: 2rem;
-}
-
-/* Desktop tabs */
-.dashboard-tab {
-    display: flex;
-    align-items: center;
-    padding: 0.875rem 1rem;
-    border-radius: 0.5rem;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    color: #4b5563;
-}
-
-.dashboard-tab:hover {
-    background: #f9fafb;
-}
-
-.dashboard-tab.active {
-    background: linear-gradient(135deg, #C5A572 0%, #9B7E57 100%);
-    color: white;
-    font-weight: 600;
-}
+    /* Shared */
+    .gold-bg { background-color: var(--gold); }
+    .dashboard-card { background: white; border: 1px solid var(--champagne); }
+    .dashboard-sidebar { padding: 2rem; }
 </style>

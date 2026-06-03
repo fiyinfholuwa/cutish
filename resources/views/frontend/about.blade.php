@@ -64,23 +64,12 @@
     }
 }
 </style></style>
-                            <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden lg:block w-64">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 rounded-full gold-bg flex items-center justify-center mr-4">
-                                        <i class="fas fa-heart text-white"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-bold gold-text">98%</h4>
-                                        <p class="text-gray-600">Client Satisfaction</p>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     
                     <div class="lg:w-1/2">
                         <div class="mb-6">
-                            <span class="text-gold-600 font-semibold">ABOUT US</span>
+                            <span class="section-label">About Us</span>
                             <h2 class="text-4xl md:text-5xl font-bold mb-6 dark-text">
                                 Redefining <span class="gradient-text">Hair Luxury</span>
                             </h2>

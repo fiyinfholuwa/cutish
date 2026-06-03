@@ -6,7 +6,7 @@
         <div class="container mx-auto px-6">
             <!-- Hero -->
             <div class="relative text-center mb-16 bg-cover bg-center rounded-2xl overflow-hidden"
-                style="background-image: url('https://images.fresha.com/locations/location-profile-images/796214/4204575/f4305513-4827-4aa1-865e-08ab29813491-GroomedbyElerekaIkoyi-NG-Lagos-Lagos-Ikoyi-Fresha.jpg');">
+                style="background-image: url('https://images.ctfassets.net/wp1lcwdav1p1/5PbtVEidv28K3XNOywzVj3/fedb6ac03469ce4de8720bc0995df898/GettyImages-1620440886.jpg?w=1500&h=680&q=60&fit=fill&f=faces&fm=jpg&fl=progressive');">
                 <div class="absolute inset-0 bg-black/50"></div>
                 <div class="relative z-10 py-20 px-6">
                     <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">
@@ -49,7 +49,7 @@
             </div>
 
             <!-- Service Areas -->
-            <div class="bg-gradient-to-r from-gold-50 to-pink-50 p-8 rounded-2xl">
+            <div style="background-color: #F5F2EE;" class="p-8 rounded-2xl">
                 <h4 class="font-bold text-2xl mb-4">Service Areas</h4>
                 <p class="text-gray-700 mb-6">We serve all of Toronto and the GTA including:</p>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
